@@ -84,12 +84,28 @@ Usa siempre español salvo conceptos hiperestablecidos del mundo startup (produc
 - "Lo que salió de esa conversación merece más que un resumen"
 - Cualquier calificación subjetiva de cuándo o cómo algo ocurrió en la sesión
 **Frases vacías prohibidas:**
+- "ahorro operativo real", "impacto real", "ventaja real" ❌ — "real" es relleno que disfraza falta de especificidad. Si es un ahorro, cuantificalo o describilo. "Operativo" como adjetivo comodín también sobra: si no estás diciendo qué operación mejora, no dice nada.
 - "cambió todo", "lo cambió todo", "revolucionó todo" sin especificar QUÉ cambió
 - "la verdad real", "de verdad", "realmente" como relleno
 - "el movimiento que acelera"
 - "me voló la cabeza", "me vuela la cabeza", "mind-blowing" ❌ — cliché que no aporta nada. Presentá el dato y dejá que el lector decida si le vuela la cabeza o no.
 - "Y acá viene algo que cualquier X debería Y" ❌ — le dice al lector qué sentir y cómo recibir la información. Presentá el dato directamente sin editorializar su importancia.
+- "Lo que nadie te dice", "lo que no te cuentan", "lo que pocos saben" ❌ — cliché de clickbait masificado por LLMs. Si la información es valiosa, el lector lo nota solo. No necesitás anunciar que es secreta o exclusiva.
+- "Cada X que hacés, cada Y que mandás, cada Z que cumplís" ❌ — enumeración acumulativa con "cada" repetido que suena a discurso motivacional. Decí lo que querés decir en una oración directa.
 - "X toca un tema que rara vez se discute" / "X aborda algo que pocos mencionan" ❌ — ceremonia innecesaria antes de presentar la idea. Ve directo al punto: "Según X", "Para X", y luego el contenido.
+**Frases de ceremonia/introducción prohibidas ("windups"):**
+- "Hay una pregunta que siempre hago" / "La pregunta que surge es" ❌
+- "Cuando le pregunto sobre X, su respuesta es" / "Cuando le pregunto qué piensa de X" ❌
+- "Una de las ideas más interesantes que surgió" / "Uno de los momentos más reveladores" ❌
+- "Hay un momento en la conversación donde" ❌
+- "Cuando la conversación llega a X" / "Cuando hablamos de X" ❌
+- "Lo que realmente cierra/abre la conversación es" ❌
+- "La pregunta relevante con X es" / "La pregunta que queda es" ❌
+- Cualquier frase que retrasa llegar al punto con ceremonia narrativa sobre la conversación o el proceso de preguntar.
+- **REGLA:** Ve directo al contenido. Si Valentina dijo algo, escribí lo que dijo. Si hay un dato, presentá el dato. Si hay una idea, arrancá con la idea. Nada de envolver el contenido en una introducción sobre cómo llegaste a él.
+**Headers formulaicos prohibidos:**
+- \"La/El X que Y\" ❌ — patrón de LLM que suena a tagline de revista: \"La nadadora que ve a Elon Musk como un par\", \"El emprendedor que desafió a Wall Street\", \"La ingeniera que conquistó Silicon Valley\". Usá headers conceptuales que capturen la idea de la sección, no que etiqueten al personaje.
+- \"De la X a la Y\" / \"De X a Y\" ❌ — otro patrón formulaico de LLM: \"De la piscina a Lab10\", \"De startup a unicornio\", \"De ingeniero a CEO\". Es un arco narrativo empaquetado en fórmula. Evitalo.
 **Si querés decir que algo cambió algo, especificá:** ingresos, número de ciudades, márgenes, estructura organizacional, etc.
 **Otros patrones prohibidos:**
 - Clichés motivacionales genéricos: "dar el 110%", "salir de la zona de confort" (solo si lo contextualizás con ejemplo concreto)
