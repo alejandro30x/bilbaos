@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gráficas Monashees · bilbaos.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --papel: #FAF6E9;
+    --amarillo: #F2B705;
+    --terracota: #A63C2A;
+    --marron: #4A1E10;
+    --rojo: #C0392B;
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    background: #DDD5C0;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    font-family: var(--mono);
+  }
+
+  /* ─── CONTENEDOR GRÁFICA ─── */
+  .grafica {
+    background: var(--papel);
+    border: 1px solid var(--marron);
+    width: 1200px;
+  }
+
+  .grafica-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 22px 32px 20px;
+    border-bottom: 1px solid var(--marron);
+  }
+
+  .grafica-simbolo {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--terracota);
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .grafica-simbolo span { color: var(--marron); margin-right: 6px; }
+
+  .grafica-titulo {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--marron);
+    line-height: 1.05;
+  }
+
+  .grafica-titulo em {
+    font-style: italic;
+    color: var(--terracota);
+  }
+
+  .grafica-body { padding: 32px; }
+
+  .grafica-footer {
+    padding: 12px 32px;
+    border-top: 1px solid rgba(74,30,16,0.2);
+    font-size: 9px;
+    color: rgba(74,30,16,0.45);
+    letter-spacing: 0.08em;
+  }
+
+  /* ═══════════════════════════════
+     GRÁFICA 1 — DISTRIBUCIÓN POR PAÍS
+     Proporción en bloques horizontales
+  ═══════════════════════════════ */
+
+  .pais-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pais-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-bottom: 1px solid rgba(74,30,16,0.15);
+  }
+
+  .pais-row:last-child { border-bottom: none; }
+
+  .pais-label {
+    width: 160px;
+    min-width: 160px;
+    padding: 14px 16px 14px 0;
+    border-right: 1px solid var(--marron);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pais-nombre {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--marron);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pais-numero {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--terracota);
+    line-height: 1;
+  }
+
+  .pais-numero.marron { color: var(--marron); }
+  .pais-numero.amarillo-text { color: #C89500; }
+
+  .pais-pct {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: rgba(74,30,16,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  .pais-barra-wrap {
+    flex: 1;
+    padding: 14px 0 14px 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  .pais-barra {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+  }
+
+  .pais-barra-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: white;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+  }
+
+  /* colores por país */
+  .b-brasil   { background: var(--marron); }
+  .b-eeuu     { background: var(--terracota); }
+  .b-mexico   { background: #6B3A2A; }
+  .b-colombia { background: var(--amarillo); }
+  .b-colombia .pais-barra-label { color: var(--marron); }
+  .b-argentina{ background: #8B5A3A; }
+  .b-otros    { background: rgba(74,30,16,0.3); }
+  .b-otros .pais-barra-label { color: var(--marron); }
+
+  /* ═══════════════════════════════
+     GRÁFICA 2 — DISTRIBUCIÓN POR VERTICAL
+  ═══════════════════════════════ */
+
+  .vertical-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 0;
+  }
+
+  .v-row {
+    display: contents;
+  }
+
+  .v-row > * {
+    border-bottom: 1px solid rgba(74,30,16,0.15);
+    padding: 10px 0;
+  }
+
+  .v-row:last-child > * { border-bottom: none; }
+
+  .v-nombre {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--marron);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-right: 16px !important;
+    border-right: 1px solid var(--marron);
+    display: flex;
+    align-items: center;
+  }
+
+  .v-barra-wrap {
+    padding: 10px 16px !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .v-barra {
+    height: 20px;
+    background: var(--marron);
+    display: flex;
+    align-items: center;
+  }
+
+  .v-barra.destacado { background: var(--terracota); }
+  .v-barra.medio     { background: #6B3A2A; }
+  .v-barra.menor     { background: rgba(74,30,16,0.4); }
+  .v-barra.amarillo  { background: var(--amarillo); }
+
+  .v-numero {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--marron);
+    padding-left: 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 60px;
+    border-left: 1px solid rgba(74,30,16,0.2);
+  }
+
+  .v-numero.terracota { color: var(--terracota); }
+
+  /* ═══════════════════════════════
+     GRÁFICA 3 — COLOMBIA EN EL PORTAFOLIO
+  ═══════════════════════════════ */
+
+  .colombia-layout {
+    display: flex;
+    gap: 0;
+  }
+
+  .colombia-stat-panel {
+    width: 220px;
+    min-width: 220px;
+    border-right: 1px solid var(--marron);
+    padding-right: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .c-stat {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(74,30,16,0.2);
+  }
+
+  .c-stat:last-child { border-bottom: none; }
+
+  .c-stat-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .c-stat-num.terracota { color: var(--terracota); }
+  .c-stat-num.marron    { color: var(--marron); }
+  .c-stat-num.amarillo  { color: #C89500; }
+
+  .c-stat-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 500;
+    color: rgba(74,30,16,0.6);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .colombia-empresas {
+    flex: 1;
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .empresa-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(74,30,16,0.15);
+  }
+
+  .empresa-row:last-child { border-bottom: none; }
+
+  .empresa-num {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: rgba(74,30,16,0.4);
+    letter-spacing: 0.1em;
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .empresa-nombre {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--marron);
+    letter-spacing: -0.01em;
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .empresa-vertical {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--terracota);
+    flex: 1;
+    padding: 0 16px;
+  }
+
+  .empresa-badge {
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-right: 12px;
+  }
+
+  .badge-uni  { background: var(--rojo); color: white; }
+  .badge-ok   { border: 1px solid var(--marron); color: var(--marron); }
+  .badge-a    { background: var(--marron); color: white; }
+
+  .empresa-nota {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 9px;
+    color: var(--terracota);
+    width: 140px;
+    text-align: right;
+  }
+
+  .empresa-row.rappi-row .empresa-nombre { color: var(--terracota); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     GRÁFICA 1 · DISTRIBUCIÓN POR PAÍS
+════════════════════════════════════ -->
+<div class="grafica" id="g1">
+  <div class="grafica-header">
+    <div class="grafica-simbolo"><span>§</span> 115 EMPRESAS</div>
+    <div class="grafica-titulo">Portafolio Monashees por <em>país.</em></div>
+  </div>
+  <div class="grafica-body">
+    <div class="pais-strips">
+
+      <div class="pais-row">
+        <div class="pais-label">
+          <div class="pais-nombre">Brasil 🇧🇷</div>
+          <div class="pais-numero marron">62</div>
+          <div class="pais-pct">53.9% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-brasil" style="width: calc(62/62 * 880px);">
+            <span class="pais-barra-label">BRASIL · 62</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pais-row">
+        <div class="pais-label">
+          <div class="pais-nombre">EE.UU. 🇺🇸</div>
+          <div class="pais-numero">24</div>
+          <div class="pais-pct">20.9% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-eeuu" style="width: calc(24/62 * 880px);">
+            <span class="pais-barra-label">24</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pais-row">
+        <div class="pais-label">
+          <div class="pais-nombre">México 🇲🇽</div>
+          <div class="pais-numero amarillo-text">10</div>
+          <div class="pais-pct">8.7% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-mexico" style="width: calc(10/62 * 880px);">
+            <span class="pais-barra-label">10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pais-row" style="background: rgba(242,183,5,0.08);">
+        <div class="pais-label">
+          <div class="pais-nombre">Colombia 🇨🇴</div>
+          <div class="pais-numero" style="color: var(--terracota);">8</div>
+          <div class="pais-pct">6.96% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-colombia" style="width: calc(8/62 * 880px);">
+            <span class="pais-barra-label">8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pais-row">
+        <div class="pais-label">
+          <div class="pais-nombre">Argentina 🇦🇷</div>
+          <div class="pais-numero amarillo-text">5</div>
+          <div class="pais-pct">4.3% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-argentina" style="width: calc(5/62 * 880px);">
+            <span class="pais-barra-label">5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pais-row">
+        <div class="pais-label">
+          <div class="pais-nombre">Otros · 6 países</div>
+          <div class="pais-numero amarillo-text">6</div>
+          <div class="pais-pct">5.2% del portafolio</div>
+        </div>
+        <div class="pais-barra-wrap">
+          <div class="pais-barra b-otros" style="width: calc(6/62 * 880px);">
+            <span class="pais-barra-label" style="color: var(--marron);">6</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="grafica-footer">Fuente: monashees.com/portfolio · extraído junio 2026 · bilbaos.co</div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     GRÁFICA 2 · DISTRIBUCIÓN POR VERTICAL
+════════════════════════════════════ -->
+<div class="grafica" id="g2">
+  <div class="grafica-header">
+    <div class="grafica-simbolo"><span>§</span> 115 EMPRESAS · 15 VERTICALES</div>
+    <div class="grafica-titulo">Portafolio Monashees por <em>vertical.</em></div>
+  </div>
+  <div class="grafica-body">
+    <div class="vertical-grid">
+
+      <div class="v-row">
+        <div class="v-nombre">Fintech</div>
+        <div class="v-barra-wrap"><div class="v-barra destacado" style="width: calc(30/30 * 720px);"></div></div>
+        <div class="v-numero terracota">30</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">AI</div>
+        <div class="v-barra-wrap"><div class="v-barra medio" style="width: calc(12/30 * 720px);"></div></div>
+        <div class="v-numero">12</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">HealthTech</div>
+        <div class="v-barra-wrap"><div class="v-barra medio" style="width: calc(8/30 * 720px);"></div></div>
+        <div class="v-numero">8</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">Consumer</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(5/30 * 720px);"></div></div>
+        <div class="v-numero">5</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">Marketplace</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(5/30 * 720px);"></div></div>
+        <div class="v-numero">5</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">PropTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(5/30 * 720px);"></div></div>
+        <div class="v-numero">5</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">EdTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(4/30 * 720px);"></div></div>
+        <div class="v-numero">4</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">Mobility</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(4/30 * 720px);"></div></div>
+        <div class="v-numero">4</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">E-commerce</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(4/30 * 720px);"></div></div>
+        <div class="v-numero">4</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">LogTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(3/30 * 720px);"></div></div>
+        <div class="v-numero">3</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">InsurTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(3/30 * 720px);"></div></div>
+        <div class="v-numero">3</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">AgTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(3/30 * 720px);"></div></div>
+        <div class="v-numero">3</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">WealthTech</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(3/30 * 720px);"></div></div>
+        <div class="v-numero">3</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">Enterprise SW</div>
+        <div class="v-barra-wrap"><div class="v-barra menor" style="width: calc(3/30 * 720px);"></div></div>
+        <div class="v-numero">3</div>
+      </div>
+
+      <div class="v-row">
+        <div class="v-nombre">Otros</div>
+        <div class="v-barra-wrap"><div class="v-barra amarillo" style="width: calc(16/30 * 720px);"></div></div>
+        <div class="v-numero">16</div>
+      </div>
+
+    </div>
+  </div>
+  <div class="grafica-footer">Fuente: monashees.com/portfolio · extraído junio 2026 · bilbaos.co</div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     GRÁFICA 3 · COLOMBIA EN EL PORTAFOLIO
+════════════════════════════════════ -->
+<div class="grafica" id="g3">
+  <div class="grafica-header">
+    <div class="grafica-simbolo"><span>§</span> 8 COMPAÑÍAS · 6.96% DEL PORTAFOLIO</div>
+    <div class="grafica-titulo">Las apuestas colombianas de <em>Monashees.</em></div>
+  </div>
+  <div class="grafica-body">
+    <div class="colombia-layout">
+
+      <div class="colombia-stat-panel">
+        <div class="c-stat">
+          <div class="c-stat-num marron">8</div>
+          <div class="c-stat-label">Compañías</div>
+        </div>
+        <div class="c-stat">
+          <div class="c-stat-num terracota">6</div>
+          <div class="c-stat-label">Con ADN Rappi</div>
+        </div>
+        <div class="c-stat">
+          <div class="c-stat-num marron">7</div>
+          <div class="c-stat-label">Entradas seed</div>
+        </div>
+        <div class="c-stat">
+          <div class="c-stat-num amarillo">3</div>
+          <div class="c-stat-label">Fintech</div>
+        </div>
+      </div>
+
+      <div class="colombia-empresas">
+
+        <div class="empresa-row rappi-row">
+          <div class="empresa-num">Nº 01</div>
+          <div class="empresa-nombre">Rappi</div>
+          <div class="empresa-vertical">Logística · SuperApp</div>
+          <span class="empresa-badge badge-uni">Unicornio</span>
+          <div class="empresa-nota">Seed · 2016</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 02</div>
+          <div class="empresa-nombre">Addi</div>
+          <div class="empresa-vertical">FinTech · Crédito al Consumo</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">Seed</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 03</div>
+          <div class="empresa-nombre">Chiper</div>
+          <div class="empresa-vertical">RetailTech · Distribución B2B</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">ex Imaginamos · Seed</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 04</div>
+          <div class="empresa-nombre">Farmu</div>
+          <div class="empresa-vertical">HealthTech · Farmacias</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">Seed</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 05</div>
+          <div class="empresa-nombre">GatekeeperX</div>
+          <div class="empresa-vertical">Cybersecurity · Antifraude</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">ex Rappi (×4) · Seed</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 06</div>
+          <div class="empresa-nombre">Simetrik</div>
+          <div class="empresa-vertical">FinTech · Conciliación</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">Seed</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 07</div>
+          <div class="empresa-nombre">TUL</div>
+          <div class="empresa-vertical">Construction Tech · Materiales</div>
+          <span class="empresa-badge badge-a">Series A</span>
+          <div class="empresa-nota">Series A</div>
+        </div>
+
+        <div class="empresa-row">
+          <div class="empresa-num">Nº 08</div>
+          <div class="empresa-nombre">Yuno</div>
+          <div class="empresa-vertical">FinTech · Pagos</div>
+          <span class="empresa-badge badge-ok">Activa</span>
+          <div class="empresa-nota">ex Rappi (×2) · Seed 2022</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="grafica-footer">Fuente: monashees.com/portfolio · extraído junio 2026 · bilbaos.co</div>
+</div>
+
+</body>
+</html>

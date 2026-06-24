@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#F0F0EC; font-family:'DM Sans',Helvetica,sans-serif; padding:40px; color:#0A0A0A; }
+
+  .page { max-width:860px; margin:0 auto; background:#fff; }
+
+  /* HEADER */
+  .header { padding:24px 36px; border-bottom:1px solid #E8E8E4; display:flex; justify-content:space-between; align-items:center; }
+  .header-brand { font-size:9px; font-weight:600; color:#888; letter-spacing:3px; text-transform:uppercase; }
+  .header-date { font-size:11px; color:#999; font-weight:300; }
+  .accent-bar { height:3px; background:#E9FF7B; }
+
+  /* HERO */
+  .hero { padding:36px 36px 28px; border-bottom:1px solid #E8E8E4; }
+  .section-label { font-size:9px; font-weight:600; color:#7A8A00; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .hero-title { font-family:'EB Garamond',Georgia,serif; font-size:34px; font-weight:400; color:#0A0A0A; letter-spacing:-1px; line-height:1.1; }
+
+  /* BLOQUES PRINCIPALES */
+  .section { padding:28px 36px; border-bottom:1px solid #E8E8E4; }
+  .section-title { font-family:'EB Garamond',Georgia,serif; font-size:20px; font-weight:500; color:#0A0A0A; margin-bottom:20px; }
+
+  /* TARJETAS KPI grandes */
+  .kpi-row { display:flex; gap:16px; margin-bottom:20px; }
+  .kpi-card { flex:1; border:1px solid #E8E8E4; padding:18px 20px; background:#FAFAF8; }
+  .kpi-value { font-family:'EB Garamond',Georgia,serif; font-size:42px; font-weight:400; color:#0A0A0A; line-height:1; }
+  .kpi-label { font-size:10px; font-weight:500; color:#999; letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+
+  /* RUNWAY DESTACADO */
+  .runway-highlight { background:#E9FF7B; padding:14px 24px; display:inline-flex; flex-direction:column; align-items:center; margin-bottom:24px; min-width:160px; }
+  .runway-highlight .kpi-value { font-size:36px; color:#0A0A0A; }
+  .runway-highlight .kpi-label { color:#3a4a00; }
+
+  /* TOTALES */
+  .totals-grid { display:flex; gap:24px; margin-bottom:20px; flex-wrap:wrap; }
+  .total-item { display:flex; flex-direction:column; }
+  .total-item .t-label { font-size:12px; font-weight:400; color:#555; margin-bottom:2px; }
+  .total-item .t-value { font-size:15px; font-weight:600; color:#0A0A0A; }
+
+  /* GRID DE PROGRAMAS */
+  .programs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .program-card { border:1px solid #E8E8E4; overflow:hidden; }
+  .program-name { font-size:10px; font-weight:600; color:#0A0A0A; padding:8px 10px 6px; letter-spacing:0.5px; }
+  .program-pills { display:flex; }
+  .pill { flex:1; text-align:center; padding:8px 4px 10px; }
+  .pill-val { font-family:'EB Garamond',Georgia,serif; font-size:22px; font-weight:400; line-height:1; }
+  .pill-label { font-size:9px; font-weight:500; letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+  .pill.crudo { background:#f2f2f0; }
+  .pill.crudo .pill-val { color:#0A0A0A; }
+  .pill.crudo .pill-label { color:#888; }
+  .pill.verde { background:#E9FF7B; }
+  .pill.verde .pill-val { color:#3a4a00; }
+  .pill.verde .pill-label { color:#3a4a00; }
+
+  /* TARJETAS INFO */
+  .info-cards { display:flex; gap:16px; margin-bottom:20px; }
+  .info-card { flex:1; border:1px solid #E8E8E4; padding:16px; background:#FAFAF8; }
+  .info-card-title { font-size:10px; font-weight:600; color:#7A8A00; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+  .info-card-text { font-size:13px; color:#333; line-height:1.5; }
+
+  /* LISTA DE PREGUNTAS */
+  .question-list { list-style:none; counter-reset:q; }
+  .question-list li { counter-increment:q; padding:12px 0; border-bottom:1px solid #f0f0ec; font-size:13px; color:#333; line-height:1.5; display:flex; gap:12px; }
+  .question-list li:last-child { border-bottom:none; }
+  .question-list li::before { content:counter(q); font-family:'EB Garamond',Georgia,serif; font-size:20px; font-weight:400; color:#7A8A00; min-width:24px; }
+
+  /* BULLET LIST */
+  .bullet-list { list-style:none; padding:0; }
+  .bullet-list li { padding:6px 0; font-size:13px; color:#333; line-height:1.5; padding-left:16px; position:relative; }
+  .bullet-list li::before { content:''; position:absolute; left:0; top:13px; width:6px; height:6px; background:#E9FF7B; border-radius:50%; }
+
+  /* FOOTER */
+  .footer { background:#0A0A0A; padding:16px 36px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-brand { font-size:12px; font-weight:500; color:#E9FF7B; letter-spacing:1px; }
+  .footer-note { font-size:11px; color:#555; font-weight:300; }
+
+  .divider-label { font-size:9px; font-weight:600; color:#7A8A00; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; margin-top:4px; }
+
+  .desc-text { font-size:13px; color:#555; line-height:1.6; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="header-brand">Brief de Empresa &mdash; Bilbao's Club</span>
+    <span class="header-date">Informe generado el 26 de marzo de 2026</span>
+  </div>
+  <div class="accent-bar"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="section-label">Company Brief</p>
+    <h1 class="hero-title">Jelt<br><em>Healthcare Supply Chain</em></h1>
+  </div>
+
+  <!-- KPIs PRINCIPALES -->
+  <div class="section">
+    <p class="divider-label">M&eacute;tricas clave</p>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-value">$2M</div>
+        <div class="kpi-label">Capital levantado (USD)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">~$3M</div>
+        <div class="kpi-label">Ventas totales (USD)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">25%</div>
+        <div class="kpi-label">Take Rate</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="runway-highlight">
+        <div class="kpi-value">3,000+</div>
+        <div class="kpi-label">Healthcare Providers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCRIPCION -->
+  <div class="section">
+    <p class="section-title">Sobre Jelt</p>
+    <p class="desc-text">Jelt es un marketplace B2B enfocado en la cadena de suministro de insumos para el sector salud (healthcare). Conecta proveedores de productos m&eacute;dicos con healthcare providers de todos los tama&ntilde;os, operando actualmente en Colombia y Florida (EE.UU.).</p>
+    <p class="desc-text">La compa&ntilde;&iacute;a desarroll&oacute; a <strong>Jenny</strong>, una inteligencia artificial gratuita que asiste a los clientes en sus procesos de compra: genera sugerencias de compra, protege el inventario seg&uacute;n el tama&ntilde;o de la operaci&oacute;n y alerta cuando el stock est&aacute; bajo. Jenny se ofrece sin costo porque fortalece la demanda transaccional, que es donde Jelt monetiza.</p>
+  </div>
+
+  <!-- MERCADOS -->
+  <div class="section">
+    <p class="section-title">Mercados</p>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card-title">Colombia</div>
+        <div class="info-card-text">
+          Mercado original. Ganar la confianza de los proveedores tom&oacute; m&aacute;s tiempo. Plataforma: jelt.com.co
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Florida, EE.UU.</div>
+        <div class="info-card-text">
+          Abierto como alternativa a M&eacute;xico. Mercado m&aacute;s digitalizado con menores costos operativos (log&iacute;stica y bodegaje tercerizados). Proveedores abiertos de inmediato a nuevos canales. Plataforma: jeltcart.com
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS CLAVE -->
+  <div class="section">
+    <p class="section-title">Insights del CEO</p>
+    <ul class="bullet-list">
+      <li>Florida se eligi&oacute; sobre M&eacute;xico porque representaba un sue&ntilde;o m&aacute;s grande</li>
+      <li>El mercado de Florida, al estar m&aacute;s digitalizado, reduce costos operativos significativamente</li>
+      <li>Los proveedores de Florida buscan activamente nuevos canales de venta, facilitando la entrada</li>
+      <li>Jenny (AI) se ofrece gratis como palanca para generar m&aacute;s transacciones en la plataforma</li>
+      <li>El take rate del 25% indica fuerte poder de monetizaci&oacute;n sobre el GMV</li>
+    </ul>
+  </div>
+
+  <!-- PREGUNTAS SUGERIDAS -->
+  <div class="section">
+    <p class="section-title">Preguntas sugeridas para Alejandro (CEO)</p>
+    <p class="divider-label">Basadas en el estilo de entrevista de Andr&eacute;s Bilbao con Santiago G&oacute;mez (Simetrik)</p>
+    <ol class="question-list">
+      <li>Contanos un poco de vos y c&oacute;mo fue la historia de emprendimiento antes de Jelt. &iquest;Qu&eacute; hac&iacute;as antes y c&oacute;mo llegaste a este problema?</li>
+      <li>&iquest;Cu&aacute;nto han levantado en total y en qu&eacute; ronda van? &iquest;Tienen ganas de levantar m&aacute;s plata o est&aacute;n enfocados en crecer con lo que tienen?</li>
+      <li>&iquest;C&oacute;mo les ha ido en Florida? &iquest;C&oacute;mo ha sido el crecimiento all&aacute; comparado con Colombia?</li>
+      <li>&iquest;Cu&aacute;nta plata tienen en el banco hoy y cu&aacute;l es el burn rate mensual? &iquest;Cu&aacute;nto runway tienen?</li>
+      <li>&iquest;Por qu&eacute; eligieron Florida sobre M&eacute;xico? &iquest;Qu&eacute; vieron all&aacute; que los convenci&oacute; de cambiar el plan?</li>
+      <li>&iquest;C&oacute;mo ha cambiado tu nivel de ambici&oacute;n desde que arrancaste hasta hoy? &iquest;Sent&iacute;s que el mindset es diferente?</li>
+      <li>&iquest;Cu&aacute;les han sido los retos t&eacute;cnicos m&aacute;s grandes construyendo Jelt? Sobre todo con Jenny, la AI.</li>
+      <li>&iquest;C&oacute;mo est&aacute;n usando inteligencia artificial internamente para transformar los equipos y la operaci&oacute;n?</li>
+      <li>Los proveedores en Florida se abrieron r&aacute;pido, pero &iquest;c&oacute;mo es la din&aacute;mica de retenci&oacute;n? &iquest;Recompran? &iquest;Cu&aacute;l es la recurrencia?</li>
+      <li>&iquest;Cu&aacute;l es el GMV que mueven hoy y c&oacute;mo se desglosa entre Colombia y Florida?</li>
+      <li>&iquest;C&oacute;mo funciona la log&iacute;stica? &iquest;Tienen bodega propia o todo es tercerizado? &iquest;Eso cambia entre Colombia y Florida?</li>
+      <li>&iquest;Qui&eacute;n es tu co-founder y c&oacute;mo se complementan? &iquest;C&oacute;mo es la din&aacute;mica del equipo fundador?</li>
+      <li>&iquest;Qu&eacute; tan grande es el equipo hoy? &iquest;C&oacute;mo est&aacute; distribuido entre tech, operaciones y ventas?</li>
+      <li>&iquest;Qu&eacute; porcentaje de los healthcare providers que se registran terminan comprando recurrentemente? &iquest;C&oacute;mo miden product-market fit?</li>
+      <li>&iquest;Cu&aacute;l es la visi&oacute;n a largo plazo? &iquest;Ven a Jelt solo en healthcare o podr&iacute;an expandirse a otros verticales de supply chain?</li>
+    </ol>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-brand">Bilbao's Club</span>
+    <span class="footer-note">Brief generado autom&aacute;ticamente &mdash; Marzo 2026</span>
+  </div>
+
+</div>
+</body>
+</html>

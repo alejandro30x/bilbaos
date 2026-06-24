@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; font-family:'DM Sans',Helvetica,sans-serif; padding:0; color:#0A0A0A; }
+  .page { max-width:100%; margin:0; background:#fff; }
+
+  .header { padding:18px 32px; border-bottom:1px solid #E8E8E4; display:flex; justify-content:space-between; align-items:center; }
+  .header-brand { font-size:9px; font-weight:600; color:#888; letter-spacing:3px; text-transform:uppercase; }
+  .header-date { font-size:11px; color:#999; font-weight:300; }
+  .accent-bar { height:3px; background:#E9FF7B; }
+
+  .hero { padding:28px 32px 22px; border-bottom:1px solid #E8E8E4; }
+  .section-label { font-size:9px; font-weight:600; color:#7A8A00; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+  .hero-title { font-family:'EB Garamond',Georgia,serif; font-size:30px; font-weight:400; color:#0A0A0A; letter-spacing:-1px; line-height:1.1; }
+
+  .section { padding:22px 32px; border-bottom:1px solid #E8E8E4; }
+  .section-title { font-family:'EB Garamond',Georgia,serif; font-size:20px; font-weight:500; color:#0A0A0A; margin-bottom:20px; }
+  .divider-label { font-size:9px; font-weight:600; color:#7A8A00; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; margin-top:4px; }
+
+  .kpi-row { display:flex; gap:10px; margin-bottom:14px; }
+  .kpi-card { flex:1; border:1px solid #E8E8E4; padding:14px 16px; background:#FAFAF8; }
+  .kpi-card.alert { border-color:#FF6B6B; background:#fff5f5; }
+  .kpi-card.positive { border-color:#c5e05e; background:#f7ffe0; }
+  .kpi-card.neutral { border-color:#ccc; background:#f7f7f7; }
+  .kpi-value { font-family:'EB Garamond',Georgia,serif; font-size:36px; font-weight:400; color:#0A0A0A; line-height:1; }
+  .kpi-value.red { color:#c0392b; }
+  .kpi-value.green { color:#3a4a00; }
+  .kpi-value.gray { color:#666; }
+  .kpi-label { font-size:9px; font-weight:500; color:#999; letter-spacing:2px; text-transform:uppercase; margin-top:5px; }
+  .kpi-sublabel { font-size:10px; color:#bbb; margin-top:3px; font-weight:300; }
+
+  .arr-highlight { background:#E9FF7B; padding:12px 20px; display:inline-flex; flex-direction:column; align-items:flex-start; margin-bottom:18px; }
+  .arr-highlight .kpi-value { font-size:36px; color:#0A0A0A; }
+  .arr-highlight .kpi-label { color:#3a4a00; }
+
+  .totals-grid { display:flex; gap:24px; margin-bottom:16px; }
+  .total-item { display:flex; flex-direction:column; }
+  .total-item .t-label { font-size:12px; font-weight:400; color:#555; margin-bottom:2px; }
+  .total-item .t-value { font-size:16px; font-weight:600; color:#0A0A0A; }
+  .total-item .t-value.up { color:#3a4a00; }
+  .total-item .t-value.down { color:#c0392b; }
+
+  .newsletter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .nl-card { border:1px solid #E8E8E4; overflow:hidden; }
+  .nl-card-title { font-size:10px; font-weight:600; color:#0A0A0A; padding:8px 10px 6px; letter-spacing:0.3px; line-height:1.4; min-height:42px; }
+  .nl-card-meta { font-size:9px; color:#aaa; padding:0 10px 6px; letter-spacing:0.5px; text-transform:uppercase; }
+  .nl-pills { display:flex; }
+  .nl-pill { flex:1; text-align:center; padding:8px 4px 10px; }
+  .nl-pill .pill-val { font-family:'EB Garamond',Georgia,serif; font-size:20px; font-weight:400; line-height:1; }
+  .nl-pill .pill-label { font-size:9px; font-weight:500; letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+  .nl-pill.crudo { background:#f2f2f0; }
+  .nl-pill.crudo .pill-val { color:#0A0A0A; }
+  .nl-pill.crudo .pill-label { color:#888; }
+  .nl-pill.verde { background:#E9FF7B; }
+  .nl-pill.verde .pill-val { color:#3a4a00; }
+  .nl-pill.verde .pill-label { color:#3a4a00; }
+  .nl-pill.amarillo { background:#fffbe0; border-top:2px solid #e9d100; }
+  .nl-pill.amarillo .pill-val { color:#8a7000; }
+  .nl-pill.amarillo .pill-label { color:#8a7000; }
+
+  .churn-row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .churn-pill { display:flex; flex-direction:column; align-items:center; padding:10px 18px; min-width:80px; }
+  .churn-pill .c-val { font-family:'EB Garamond',Georgia,serif; font-size:28px; font-weight:400; line-height:1; }
+  .churn-pill .c-pct { font-size:11px; font-weight:500; margin-top:2px; }
+  .churn-pill .c-label { font-size:9px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-top:4px; }
+  .churn-pill.reason-time { background:#FFF3E0; }
+  .churn-pill.reason-time .c-val { color:#e65100; }
+  .churn-pill.reason-time .c-pct { color:#e65100; }
+  .churn-pill.reason-time .c-label { color:#bf360c; }
+  .churn-pill.reason-price { background:#fce4ec; }
+  .churn-pill.reason-price .c-val { color:#b71c1c; }
+  .churn-pill.reason-price .c-pct { color:#b71c1c; }
+  .churn-pill.reason-price .c-label { color:#880e4f; }
+  .churn-pill.reason-other { background:#f3f3f3; }
+  .churn-pill.reason-other .c-val { color:#333; }
+  .churn-pill.reason-other .c-pct { color:#555; }
+  .churn-pill.reason-other .c-label { color:#555; }
+  .churn-pill.reason-content { background:#e8f5e9; }
+  .churn-pill.reason-content .c-val { color:#1b5e20; }
+  .churn-pill.reason-content .c-pct { color:#2e7d32; }
+  .churn-pill.reason-content .c-label { color:#1b5e20; }
+  .churn-pill.reason-autorenew { background:#e3f2fd; }
+  .churn-pill.reason-autorenew .c-val { color:#0d47a1; }
+  .churn-pill.reason-autorenew .c-pct { color:#1565c0; }
+  .churn-pill.reason-autorenew .c-label { color:#0d47a1; }
+  .churn-pill.reason-low { background:#fafafa; border:1px solid #e0e0e0; }
+  .churn-pill.reason-low .c-val { color:#666; }
+  .churn-pill.reason-low .c-pct { color:#777; }
+  .churn-pill.reason-low .c-label { color:#888; }
+
+  .gift-grid { display:flex; gap:10px; }
+  .gift-card { flex:1; border:1px solid #E8E8E4; padding:14px 16px; background:#FAFAF8; }
+  .gift-val { font-family:'EB Garamond',Georgia,serif; font-size:32px; font-weight:400; color:#0A0A0A; line-height:1; }
+  .gift-label { font-size:9px; font-weight:500; color:#999; letter-spacing:2px; text-transform:uppercase; margin-top:5px; }
+
+  .milestones { display:flex; gap:0; border:1px solid #E8E8E4; overflow:hidden; margin-top:16px; }
+  .milestone { flex:1; padding:12px 16px; border-right:1px solid #E8E8E4; background:#FAFAF8; }
+  .milestone:last-child { border-right:none; }
+  .ms-val { font-family:'EB Garamond',Georgia,serif; font-size:18px; font-weight:400; color:#0A0A0A; }
+  .ms-date { font-size:9px; color:#bbb; text-transform:uppercase; letter-spacing:1.5px; margin-top:4px; }
+
+  .missing-note { background:#fff8e1; border:1px solid #ffe082; padding:8px 16px; font-size:10px; color:#7a5c00; margin-bottom:14px; }
+
+  .footer { background:#0A0A0A; padding:14px 32px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-brand { font-size:12px; font-weight:500; color:#E9FF7B; letter-spacing:1px; }
+  .footer-note { font-size:11px; color:#555; font-weight:300; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="header-brand">bilbaos.co &mdash; Substack</span>
+    <span class="header-date">Informe generado el domingo, 22 de marzo de 2026</span>
+  </div>
+  <div class="accent-bar"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="section-label">Reporte diario</p>
+    <h1 class="hero-title">Informe diario<br><em>de bilbaos.co</em></h1>
+  </div>
+
+  <!-- PANEL PRINCIPAL -->
+  <div class="section">
+    <p class="divider-label">KPIs principales · 21 mar → 22 mar</p>
+    <div class="missing-note">⚠ Faltan <strong>email_stats</strong> y <strong>growth_sources</strong> del 22 mar — open rate y fuentes de revenue corresponden al 21 mar.</div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-value">19,391</div>
+        <div class="kpi-label">Total suscriptores</div>
+        <div class="kpi-sublabel" style="color:#888;">Substack dashboard · 22 mar</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">618</div>
+        <div class="kpi-label">Suscriptores pagos</div>
+        <div class="kpi-sublabel" style="color:#c0392b;">−2 el 21 mar · −3 el 20 mar vs. 19 mar</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">$110,056</div>
+        <div class="kpi-label">Annualized Revenue</div>
+        <div class="kpi-sublabel" style="color:#888;">sin cambio vs. ayer · revisado +$60 al alza</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">33.6%</div>
+        <div class="kpi-label">30d Open Rate</div>
+        <div class="kpi-sublabel">Dato del 21 mar · sin email_stats nuevo</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card neutral" style="flex:1.2;">
+        <div class="kpi-value gray" style="font-size:52px;">0</div>
+        <div class="kpi-label">Paid Growth (1D)</div>
+        <div class="kpi-sublabel">22 mar sin cambio · acum. −5 desde 19 mar (623 → 618)</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-value red">90</div>
+        <div class="kpi-label">Cancelaciones este mes</div>
+        <div class="kpi-sublabel">14.6% de 618 pagos · +3 vs. ayer</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-value red">71</div>
+        <div class="kpi-label">Churn total 90d</div>
+        <div class="kpi-sublabel">Top razón: Tiempo (30) · +4 vs. ayer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVENUE ARR -->
+  <div class="section">
+    <p class="section-title">Revenue anualizado</p>
+    <div class="arr-highlight">
+      <div class="kpi-value">$110,056</div>
+      <div class="kpi-label">ARR · hoy</div>
+    </div>
+    <div class="totals-grid">
+      <div class="total-item">
+        <span class="t-label">ARR hace 30 días (20 feb)</span>
+        <span class="t-value">$103,349</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Crecimiento 30d</span>
+        <span class="t-value up">+$6,707</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Variación 30d</span>
+        <span class="t-value up">+6.5%</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">ARR hace 60 días (21 ene)</span>
+        <span class="t-value">$61,979</span>
+      </div>
+    </div>
+    <p class="divider-label" style="margin-top:20px;">Hitos ARR desde el lanzamiento</p>
+    <div class="milestones">
+      <div class="milestone">
+        <div class="ms-val">$456</div>
+        <div class="ms-date">29 nov 2025</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-val">$32,264</div>
+        <div class="ms-date">31 dic 2025</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-val">$78,215</div>
+        <div class="ms-date">31 ene 2026</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-val">$106,747</div>
+        <div class="ms-date">28 feb 2026</div>
+      </div>
+      <div class="milestone" style="background:#E9FF7B;">
+        <div class="ms-val" style="color:#3a4a00;">$110,056</div>
+        <div class="ms-date" style="color:#7A8A00;">22 mar 2026 ▲</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUSCRIPTORES PAGOS -->
+  <div class="section">
+    <p class="section-title">Suscriptores pagos · Knowledge Club</p>
+    <div class="kpi-row">
+      <div class="kpi-card positive">
+        <div class="kpi-value green">+32</div>
+        <div class="kpi-label">Nuevos en marzo</div>
+        <div class="kpi-sublabel">1–22 de marzo · sin cambio vs. ayer</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-value red">−90</div>
+        <div class="kpi-label">Cancelaciones en marzo</div>
+        <div class="kpi-sublabel">+3 vs. ayer (87 → 90) · 3 finalizaron el 21 mar</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-value red">−58</div>
+        <div class="kpi-label">Neto en marzo</div>
+        <div class="kpi-sublabel">32 nuevos − 90 cancelados</div>
+      </div>
+      <div class="kpi-card" style="border-color:#c5e05e; background:#f7ffe0;">
+        <div class="kpi-value" style="color:#3a4a00;">+111</div>
+        <div class="kpi-label">Upgrades en marzo</div>
+        <div class="kpi-sublabel">incl. evento 9 mar (+44 en un día)</div>
+      </div>
+    </div>
+    <div class="totals-grid">
+      <div class="total-item">
+        <span class="t-label">Cancelaciones totales en marzo</span>
+        <span class="t-value down">90</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Cancelaciones el 19 mar (spike)</span>
+        <span class="t-value down">16</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Upgrades masivos el 9 mar</span>
+        <span class="t-value up">44</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL PERFORMANCE -->
+  <div class="section">
+    <p class="section-title">Newsletters recientes</p>
+    <p class="divider-label">Tasa de apertura por envío · datos del 21 mar</p>
+    <div class="newsletter-grid">
+
+      <div class="nl-card">
+        <div class="nl-card-title">Isabela Rodríguez, founding team de Makers, entró a YC con Zolvo</div>
+        <div class="nl-card-meta">19 mar · Todos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">18.9k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill amarillo">
+            <div class="pill-val">31.2%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-card">
+        <div class="nl-card-title">"Simplemente tengo que ejecutar y creérmela": Stephanie Gómez de BACU</div>
+        <div class="nl-card-meta">18 mar · Pagos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">18.7k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill amarillo">
+            <div class="pill-val">25.0%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-card">
+        <div class="nl-card-title">Un adulto que decide aprender como niño a sus 40 y tantos</div>
+        <div class="nl-card-meta">12 mar · Todos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">17.7k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill amarillo">
+            <div class="pill-val">32.8%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-card">
+        <div class="nl-card-title">La integrante más joven de mi equipo es la definición de alta agencia</div>
+        <div class="nl-card-meta">10 mar · Todos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">17.5k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill verde">
+            <div class="pill-val">37.0%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-card">
+        <div class="nl-card-title">200,000 neuronas humanas aprendieron a jugar DOOM</div>
+        <div class="nl-card-meta">9 mar · Pagos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">17.3k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill amarillo">
+            <div class="pill-val">32.4%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-card">
+        <div class="nl-card-title">Un ingeniero que tira código y cierra clientes</div>
+        <div class="nl-card-meta">7 mar · Pagos</div>
+        <div class="nl-pills">
+          <div class="nl-pill crudo">
+            <div class="pill-val">17.1k</div>
+            <div class="pill-label">Entregados</div>
+          </div>
+          <div class="nl-pill verde">
+            <div class="pill-val">35.7%</div>
+            <div class="pill-label">Apertura</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHURN POR RAZÓN -->
+  <div class="section">
+    <p class="section-title">Cancelaciones por razón</p>
+    <p class="divider-label">71 bajas registradas · últimos 90 días · +4 vs. ayer</p>
+    <div class="churn-row">
+      <div class="churn-pill reason-time">
+        <div class="c-val">30</div>
+        <div class="c-pct">42.3%</div>
+        <div class="c-label">Tiempo</div>
+      </div>
+      <div class="churn-pill reason-other">
+        <div class="c-val">14</div>
+        <div class="c-pct">19.7%</div>
+        <div class="c-label">Otro</div>
+      </div>
+      <div class="churn-pill reason-price">
+        <div class="c-val">12</div>
+        <div class="c-pct">16.9%</div>
+        <div class="c-label">Precio</div>
+      </div>
+      <div class="churn-pill reason-content">
+        <div class="c-val">8</div>
+        <div class="c-pct">11.3%</div>
+        <div class="c-label">Contenido</div>
+      </div>
+      <div class="churn-pill reason-autorenew">
+        <div class="c-val">5</div>
+        <div class="c-pct">7.0%</div>
+        <div class="c-label">Autorenovación</div>
+      </div>
+      <div class="churn-pill reason-low">
+        <div class="c-val">2</div>
+        <div class="c-pct">2.8%</div>
+        <div class="c-label">Poco vol.</div>
+      </div>
+    </div>
+    <div class="totals-grid" style="margin-top:4px;">
+      <div class="total-item">
+        <span class="t-label">Principal razón de baja</span>
+        <span class="t-value">"No tengo tiempo"</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Bajas por precio (16.9%)</span>
+        <span class="t-value">Candidatos a descuento</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Bajas por contenido (11.3%)</span>
+        <span class="t-value">Señal de feedback</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT REFERRALS -->
+  <div class="section">
+    <p class="section-title">Gift referrals</p>
+    <div class="gift-grid">
+      <div class="gift-card">
+        <div class="gift-val">111</div>
+        <div class="gift-label">Remitentes de regalos</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-val">~350</div>
+        <div class="gift-label">Regalos enviados (total)</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-val">~117</div>
+        <div class="gift-label">Regalos aceptados</div>
+      </div>
+      <div class="gift-card" style="border-color:#E9FF7B; background:#fffff0;">
+        <div class="gift-val" style="color:#3a4a00;">33%</div>
+        <div class="gift-label">Tasa de aceptación</div>
+      </div>
+    </div>
+    <div class="totals-grid" style="margin-top:16px;">
+      <div class="total-item">
+        <span class="t-label">Top remitente (ibbello@yahoo.com)</span>
+        <span class="t-value">11 enviados · 8 aceptados</span>
+      </div>
+      <div class="total-item">
+        <span class="t-label">Conversiones a pago desde regalos</span>
+        <span class="t-value">1 (costmateo@gmail.com)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-brand">bilbaos.co</span>
+    <span class="footer-note">Datos exportados el 22 de marzo de 2026 &mdash; bilbaos_*.csv · faltan email_stats y growth_sources</span>
+  </div>
+
+</div>
+</body>
+</html>

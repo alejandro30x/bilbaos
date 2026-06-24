@@ -131,7 +131,15 @@ NUNCA inventes afirmaciones que "suenan razonables" pero no tienen fuente:
 - ❌ "el 80% de los founders fracasan en su primer año"
 Si no tenés el dato, no lo escribas. Punto.
 
-#### 8. Citas inventadas y retórica hueca
+#### 8. Argumento vacío de inferencia por comportamiento
+
+NUNCA uses la estructura "un X que hace/recuerda/elige Y dice algo sobre Z":
+- ❌ "Un CEO que recuerda un paper académico como hito personal dice algo sobre lo que ese paper representó"
+- ❌ "Un founder que X dice algo sobre Y"
+
+Esta estructura es lógicamente vacía: el comportamiento o la memoria de alguien no establece el significado del objeto recordado. Si algo importa, demuestralo directamente con evidencia — no infiriéndolo de la reacción de alguien ante eso.
+
+#### 9. Citas inventadas y retórica hueca
 NO inventes citas retóricas tipo:
 - "¿Van a decirles que no a dos millones de personas?" ❌ (a menos que sea cita verificable)
 Solo usá citas cuando:

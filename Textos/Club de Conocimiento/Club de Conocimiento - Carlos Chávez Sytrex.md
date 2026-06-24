@@ -1,0 +1,9 @@
+Carlos Chávez ya tenía un exit en el bolsillo cuando fundó Sytrex. Su empresa anterior, Macondo, era una fintech que cofundó y vendió antes de empezar con el siguiente proyecto. Eso ya dice algo sobre cómo opera.
+
+Sytrex automatiza procesos financieros con IA en dos nichos que tienen algo en común: ambos mueven volúmenes enormes de documentos, verificaciones y comunicaciones entre múltiples partes, y en ambos esa fricción ha sido históricamente invisible porque todos asumieron que así tenía que ser. En reaseguros, su Co-Pilot permite a los underwriters gestionar la colocación de pólizas, el análisis de documentos y la comunicación con brokers desde una sola interfaz, comprimiendo procesos que antes tomaban semanas. En financiamiento, la plataforma automatiza la recolección y validación de documentos y la verificación de ingresos.
+
+La compañía cerró hace unos meses una ronda de US$1.1 millones con Broom Ventures, Aito Capital, Kuiper Ventures y AAC Capital, y ya tiene clientes operativos en Estados Unidos y Reino Unido. El equipo combina a Daniel Palacios, ex-HubSpot y Deel con más de 15 años en ventas B2B, y a Andrés Gutiérrez, que viene de roles de IA y datos en Accenture y Frubana.
+
+El 85% de esa inversión va a producto: infraestructura, ciberseguridad y precisión de los modelos. El otro 15% a estar físicamente con los clientes en Nueva York, Texas y San Francisco, entendiendo de primera mano dónde están los cuellos de botella que ningún informe de producto puede capturar.
+
+Esta sesión del Club de Conocimiento es para hablar con Carlos sobre qué tan difícil es vender automatización a industrias financieras altamente reguladas, cómo se construye confianza en sectores donde el error tiene consecuencias contractuales reales, y qué aprendió con Macondo que está aplicando directamente en Sytrex.
