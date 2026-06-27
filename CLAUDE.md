@@ -33,3 +33,4 @@ Revisar explícitamente, en orden, antes de mostrar cualquier borrador:
 - [ ] Sin spanglish innecesario (ver lista en master prompt)
 - [ ] Sin absolutismos sin fuente
 - [ ] Sin reacciones emotivas del narrador
+- [ ] Cada oración aporta valor al lector — si es logística, contacto o relleno de cierre, cortar

@@ -1,0 +1,17 @@
+# Insulina falsa en Facebook Marketplace
+
+Daniel Estrada conectó desde Bangalore a las 3:33 de la mañana, hora india. Llevaba semanas en Asia haciendo una gira de expansión de Signa, la compañía que fundó para atacar el comercio ilícito de productos en el cruce entre la detección digital y la ejecución en el mundo físico.
+
+Es abogado de formación. Pasó diez años en el lado legal del negocio de marcas: registros de propiedad intelectual, protección global, litigios. En ese tiempo vio repetirse el mismo patrón con los clientes: llegaban con listas de links de productos falsificados en Amazon, Mercado Libre y Facebook Marketplace; se presentaban las acciones legales correspondientes, y en el mejor de los escenarios el proceso tardaba seis meses en producir algún efecto. Para cuando llegaba la resolución, el falsificador ya había liquidado el inventario.
+
+Eso lo llevó a entender que el tiempo entre detección y acción determina si la intervención sirve de algo. Empezó usando plataformas de monitoreo digital para identificar y derribar publicaciones fraudulentas, pero encontró el techo de ese modelo rápido: eliminar una publicación generaba diez nuevas. Él mismo le pone nombre: el "guacamole problem". Tapar un hueco crea más huecos.
+
+Signa ataca eso con dos capas que los competidores existentes no combinan. La primera es digital: agentes que operan como consumidores ocultos, entablan conversaciones con vendedores sospechosos y extraen número de lote, cuentas bancarias y volumen de inventario disponible, que se contrastan contra la base de datos del fabricante. La segunda es física: la fuerza comercial de los clientes, las autoridades nacionales y los consumidores finales verifican productos en la calle a través de WhatsApp, fotografiando el empaque antes de usarlo. Toda esa evidencia llega a Signa, que la organiza y se la entrega a las autoridades para ejecutar operativos.
+
+Una investigación que tardaba tres meses se hace en tres semanas.
+
+El mercado global de falsificaciones ronda los US$3.5 billones anuales. Signa monetiza el presupuesto que las empresas ya destinan a combatir ese comercio: entre US$300,000 y US$1 millón anuales por compañía, con foco en verticales de consumo humano donde el riesgo es de salud pública (farmacéutica, alimentaria, oncología). Los clientes incluyen a Procter & Gamble, Johnson & Johnson, Opella, Roche y Bayer. La estrategia de entrada al mercado fue asociarse con las cámaras industriales regionales, la ANDI en Colombia, Canipharma en México y FedPharma en Centroamérica, que agrupan a las empresas con ese dolor. En tres casos, el director regional que contrató el servicio lo convirtió en contrato global.
+
+El equipo son 17 personas: siete en ventas, siete en producto y tres en operaciones. Cerraron 2024 en US$136,000 de ARR, van en US$180,000 y la meta del año está entre US$5 y US$10 millones. La métrica que guía las decisiones internas es el volumen en dólares de producto falsificado sacado del mercado, la única cifra que simultáneamente mueve la aguja para el consumidor, para las autoridades y para el cliente que paga.
+
+Signa opera hoy en 14 países, con contratos activos en China, India, los Balcanes, Francia, Alemania, Suiza, México, Brasil y Colombia. Levantó US$1.5 millones en su primera ronda y está construyendo la siguiente con fondos asiáticos como prioridad estratégica, dado que Asia es su principal frente de expansión.
